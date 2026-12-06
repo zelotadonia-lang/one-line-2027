@@ -23,8 +23,8 @@ def main():
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         # No trailing newline: the entry is exactly the line itself.
         f.write(ENTRY)
-    # Explicit 0644: the VM umask would otherwise leave 0660, which
-    # the grader has choked on before.
+    # Set the mode by hand: this VM's default would leave the file
+    # unreadable to the grader, so 0644 keeps it open to everyone.
     os.chmod("/output/entry.txt", 0o644)
 
 
